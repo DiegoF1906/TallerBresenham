@@ -23,4 +23,10 @@ function dibujarEjes() {
     ctx.lineTo(0, canvas.height);
 
     ctx.stroke();
+
+    // Escala numérica
+    for (let i = 0; i <= 400; i += 40) {
+        ctx.fillText(i, i, canvas.height - 5);
+        ctx.fillText(i, 5, canvas.height - i);
+    }
 }
