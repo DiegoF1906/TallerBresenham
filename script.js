@@ -1,25 +1,42 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
+/**
+ * Dibuja un pixel en el canvas
+ */
 function plot(x, y) {
     ctx.fillRect(x, canvas.height - y, 2, 2);
 }
 
+/**
+ * Dibuja ejes con escala
+ */
 function dibujarEjes() {
     ctx.beginPath();
     ctx.strokeStyle = "black";
+    // Eje X
     ctx.moveTo(0, canvas.height);
     ctx.lineTo(canvas.width, canvas.height);
+    // Eje Y
     ctx.moveTo(0, 0);
     ctx.lineTo(0, canvas.height);
     ctx.stroke();
 
+    // Escala
     for (let i = 0; i <= 400; i += 40) {
         ctx.fillText(i, i, canvas.height - 5);
         ctx.fillText(i, 5, canvas.height - i);
     }
 }
 
+/**
+ * Algoritmo de Bresenham con tabla dinámica
+ * @param {number} x0 - Coordenada X inicial.
+ * @param {number} y0 - Coordenada Y inicial.
+ * @param {number} x1 - Coordenada X final.
+ * @param {number} y1 - Coordenada Y final.
+ * @param {Function} plot - Función para dibujar el punto.
+ */
 function bresenham(x0, y0, x1, y1, plot) {
     let tabla = document.getElementById("tabla");
     tabla.innerHTML = "";
@@ -43,10 +60,12 @@ function bresenham(x0, y0, x1, y1, plot) {
         if (x0 === x1 && y0 === y1) break;
 
         let e2 = 2 * err;
+
         if (e2 > -dy) {
             err -= dy;
             x0 += sx;
         }
+
         if (e2 < dx) {
             err += dx;
             y0 += sy;
@@ -54,6 +73,9 @@ function bresenham(x0, y0, x1, y1, plot) {
     }
 }
 
+/**
+ * Función principal activada por el usuario
+ */
 function dibujar() {
     let x0 = parseInt(document.getElementById("x0").value);
     let y0 = parseInt(document.getElementById("y0").value);
