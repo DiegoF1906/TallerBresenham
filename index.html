@@ -6,8 +6,11 @@
     <style>
         body { font-family: Arial; background-color: #f0f2f5; text-align: center; }
         .container { margin-top: 20px; }
+        canvas { border: 1px solid black; margin-top: 15px; background-color: white; }
         input { margin: 5px; width: 60px; }
         button { margin-top: 10px; padding: 5px 10px; cursor: pointer; }
+        table { margin: 20px auto; border-collapse: collapse; }
+        td, th { border: 1px solid black; padding: 5px 10px; }
     </style>
 </head>
 <body>
@@ -19,6 +22,15 @@
         Y1: <input id="y1" value="150">
         <br>
         <button onclick="dibujar()">Dibujar</button>
+        <br>
+        <canvas id="canvas" width="400" height="400"></canvas>
+        <table>
+            <thead>
+                <tr><th>x</th><th>y</th><th>err</th></tr>
+            </thead>
+            <tbody id="tabla"></tbody>
+        </table>
     </div>
+    <script src="script.js"></script>
 </body>
 </html>
