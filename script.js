@@ -26,4 +26,10 @@ function bresenham(x0, y0, x1, y1, plot) {
     let sx = (x0 < x1) ? 1 : -1;
     let sy = (y0 < y1) ? 1 : -1;
     let err = dx - dy;
+
+    while (true) {
+        plot(x0, y0);
+
+        if (x0 === x1 && y0 === y1) break;
+    }
 }
